@@ -1,0 +1,296 @@
+/* Design tokens
+   Palette: clinical-precision, not generic-SaaS-blue.
+   - Ink navy (#14213D) for structure/headers - reads like a clinical chart binder
+   - Cool paper background (#F5F7FA)
+   - Muted teal (#2F6F68) as the primary action/accent - clinical, calm, not corporate blue
+   - Amber (#B8863B) + rose (#B3455A) for neutral/negative sentiment states
+   - Sage (#3F8F63) for positive sentiment
+   Font: Inter only (per brief) - hierarchy comes from weight/size/tracking, not a second family.
+*/
+:root {
+  --ink: #14213d;
+  --ink-soft: #3c4a6b;
+  --paper: #f5f7fa;
+  --panel: #ffffff;
+  --line: #e2e6ee;
+  --accent: #2f6f68;
+  --accent-soft: #e5f0ee;
+  --positive: #3f8f63;
+  --neutral: #b8863b;
+  --negative: #b3455a;
+  --text: #1b2233;
+  --text-muted: #6b7385;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--text);
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  padding: 20px 32px;
+  background: var(--ink);
+  color: #fff;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.app-header .eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9fb3d1;
+}
+
+.app-header h1 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.screen {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr);
+  gap: 20px;
+  padding: 24px 32px 40px;
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .screen {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+}
+
+.panel h2 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 18px;
+  color: var(--ink);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+}
+
+.field input,
+.field select,
+.field textarea {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--text);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 64px;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.sentiment-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.sentiment-pill {
+  flex: 1;
+  padding: 9px 0;
+  text-align: center;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #fff;
+  color: var(--text-muted);
+  transition: all 0.15s ease;
+}
+
+.sentiment-pill.positive.active {
+  background: #eaf6ef;
+  border-color: var(--positive);
+  color: var(--positive);
+}
+.sentiment-pill.neutral.active {
+  background: #fbf1e3;
+  border-color: var(--neutral);
+  color: var(--neutral);
+}
+.sentiment-pill.negative.active {
+  background: #fbe9ed;
+  border-color: var(--negative);
+  color: var(--negative);
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 10px 18px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.suggested-followups {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--accent-soft);
+  border-radius: 8px;
+  border: 1px solid #cfe4e0;
+}
+
+.suggested-followups h3 {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.suggested-followups li {
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+/* --- AI Assistant chat panel --- */
+.assistant-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.assistant-panel .subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: -12px;
+  margin-bottom: 16px;
+}
+
+.chat-log {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 260px;
+  margin-bottom: 12px;
+}
+
+.chat-bubble {
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  max-width: 90%;
+}
+
+.chat-bubble.user {
+  align-self: flex-end;
+  background: var(--ink);
+  color: #fff;
+  border-bottom-right-radius: 3px;
+}
+
+.chat-bubble.assistant {
+  align-self: flex-start;
+  background: var(--accent-soft);
+  color: var(--ink);
+  border-bottom-left-radius: 3px;
+}
+
+.chat-bubble.placeholder {
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px dashed var(--line);
+}
+
+.chat-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.chat-input-row input {
+  flex: 1;
+  font-family: inherit;
+  font-size: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+
+.thinking-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 6px;
+  animation: pulse 1s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
